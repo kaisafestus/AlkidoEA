@@ -241,9 +241,13 @@ private:
                POSITION_MAGIC
             );
 
+         bool isFamily = (magic == m_magicNumber || 
+                          (magic >= 26081800 && magic <= 26081999) ||
+                          (m_magicNumber > 0 && MathAbs(magic - m_magicNumber) <= 500));
+
          if(
             symbol==_Symbol &&
-            magic==m_magicNumber
+            isFamily
          )
          {
             return true;
@@ -315,6 +319,30 @@ public:
    void EnableExecution(bool enabled)
    {
       m_executionEnabled=enabled;
+   }
+
+   void SetMagicNumber(long magic)
+   {
+      if(magic>0)
+      {
+         m_magicNumber=magic;
+         m_trade.SetExpertMagicNumber(m_magicNumber);
+      }
+   }
+
+   void SetMaxSpread(double maxSpread)
+   {
+      if(maxSpread>0.0)
+         m_maxSpreadPoints=maxSpread;
+   }
+
+   void SetDeviationInPoints(int deviation)
+   {
+      if(deviation>=0)
+      {
+         m_deviationPoints=deviation;
+         m_trade.SetDeviationInPoints(m_deviationPoints);
+      }
    }
 
    bool ExecutionEnabled()

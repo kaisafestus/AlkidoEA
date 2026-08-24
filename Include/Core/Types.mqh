@@ -20,6 +20,21 @@ enum SetupState
    COOLDOWN
 };
 
+enum StrategyModelType
+{
+   MODEL_NONE = 0,
+   MODEL_SMC  = 1,
+   MODEL_AMD  = 2,
+   MODEL_ICT  = 3
+};
+
+enum SetupTradeDirection
+{
+   SETUP_DIR_NONE = 0,
+   SETUP_DIR_BUY  = 1,
+   SETUP_DIR_SELL = -1
+};
+
 struct SessionData
 {
    datetime StartTime;
@@ -36,11 +51,20 @@ struct SessionData
 struct TradeSetup
 {
    bool Valid;
+   StrategyModelType Model;
+   SetupTradeDirection Direction;
 
    double Entry;
    double StopLoss;
    double TakeProfit;
+   double RiskDistance;
+   double RewardDistance;
    double RiskReward;
+
+   long MagicNumber;
+   string ModelName;
+   string Reason;
+   datetime SetupTime;
 };
 
 #endif

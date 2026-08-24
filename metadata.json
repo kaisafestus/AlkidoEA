@@ -1,0 +1,6 @@
+{
+  "name": "ALKIDO Expert AI",
+  "description": "Headless MT5 Algorithmic Trading Expert Advisor with SMC, AMD, and ICT multi-model strategies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
